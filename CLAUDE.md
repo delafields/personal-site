@@ -1,0 +1,59 @@
+# Personal site
+
+Next.js app router site with Tailwind 4. Run `npm run dev`.
+
+## Code Builds (`/code`)
+
+The page shows new builds first, then a separator, then the older projects.
+
+| Path | What it holds |
+| --- | --- |
+| `assets/newCodeProjects.js` | New builds, above the separator. One entry per build. |
+| `assets/codeProjects.js` | Older projects, below the separator. |
+| `components/CodeTile.js` | The card for a new build. |
+| `components/BreakSeparator.js` | The separator. Its text is in `app/code/page.js`. |
+| `public/covers/` | The cover image for each new build, named `<slug>.<ext>`. |
+| `scripts/cover.mjs` | Makes cover options and sets the selected one. |
+| `scripts/cover-styles/` | Style reference images for cover art. |
+| `scripts/cover-options/` | Generated cover options. Not committed. |
+
+## How to add a new code build
+
+1. Make cover options. The script makes one option for each image in
+   `scripts/cover-styles/`. It sends the description and that one style image
+   to Nano Banana through OpenRouter. It does not mix styles. The style can be
+   different for each build.
+
+   ```
+   # OPENROUTER_API_KEY is in .env (not committed)
+   node --env-file=.env scripts/cover.mjs generate <slug> "<what the build is>"
+   ```
+
+   Options: `--per-style 2` (more options for each style),
+   `--styles file1.jpg,file2.jpg` (only these styles), `--aspect 4:3`,
+   `--model <openrouter model id>`, `--dry-run`.
+2. Look at the options in `scripts/cover-options/<slug>/` and select one.
+
+   ```
+   node scripts/cover.mjs pick <slug> <option number>
+   ```
+
+   This copies the option to `public/covers/` and prints the `cover` path.
+3. Add an entry to `assets/newCodeProjects.js` with that `cover` path.
+4. A web app goes in `app/code/<slug>/page.js`. Other builds get a `buyUrl`
+   (Stripe Payment Link) or an `href`.
+
+Do not add a build to `assets/newCodeProjects.js` before it is ready. The page
+has no "coming soon" cards.
+
+## Tunes (`/tunes`)
+
+The page reads Spotify through `lib/spotify.js`. It needs `SPOTIFY_CLIENT_ID`,
+`SPOTIFY_CLIENT_SECRET`, and `SPOTIFY_REFRESH_TOKEN` in `.env` and in Vercel.
+
+Spotify refresh tokens expire 6 months after authorization. The server log then
+shows `invalid_grant`. To get a new token:
+
+1. Make sure that the Spotify app has the redirect URI `http://127.0.0.1:8888/callback`.
+2. Run `node --env-file=.env scripts/spotify-token.mjs` and open the link.
+3. Copy `SPOTIFY_REFRESH_TOKEN` from `.env` to Vercel, then redeploy.

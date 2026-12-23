@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Thumbnail (cover) art for Jeremy OS projects. See jeremy-os/README.md.
+// Thumbnail (cover) art for new code builds. See CLAUDE.md.
 //
-//   node --env-file=.env scripts/os-cover.mjs generate <slug> "<what the project is>" [options]
-//   node scripts/os-cover.mjs pick <slug> <option number>
+//   node --env-file=.env scripts/cover.mjs generate <slug> "<what the project is>" [options]
+//   node scripts/cover.mjs pick <slug> <option number>
 //
-// "generate" makes one option for each style image in jeremy-os/style-inspiration/.
+// "generate" makes one option for each style image in scripts/cover-styles/.
 // Styles are never mixed: each request gets exactly one style image.
 //
 // Needs Node 20+ and OPENROUTER_API_KEY in the environment. No dependencies.
@@ -14,9 +14,9 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const stylesDir = path.join(root, 'jeremy-os', 'style-inspiration')
-const optionsDir = path.join(root, 'jeremy-os', 'cover-options')
-const coversDir = path.join(root, 'public', 'os', 'covers')
+const stylesDir = path.join(root, 'scripts', 'cover-styles')
+const optionsDir = path.join(root, 'scripts', 'cover-options')
+const coversDir = path.join(root, 'public', 'covers')
 
 const DEFAULT_MODEL = 'google/gemini-2.5-flash-image' // Nano Banana
 const imageTypes = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' }
@@ -73,7 +73,7 @@ async function generate(slug, description, flags) {
 
   const perStyle = Number(flags['per-style'] || 1)
   const aspect = flags.aspect || '4:3'
-  const model = flags.model || process.env.OS_COVER_MODEL || DEFAULT_MODEL
+  const model = flags.model || process.env.COVER_MODEL || DEFAULT_MODEL
   const available = listStyles()
   const named = flags.styles ? flags.styles.split(',').map((f) => f.trim()) : null
 
@@ -137,7 +137,7 @@ async function generate(slug, description, flags) {
   }
 
   if (flags.dryRun) console.log(`prompt: ${prompt}`)
-  else console.log(`\nSelect one: node scripts/os-cover.mjs pick ${slug} <option number>`)
+  else console.log(`\nSelect one: node scripts/cover.mjs pick ${slug} <option number>`)
 }
 
 function pick(slug, number) {
@@ -154,8 +154,8 @@ function pick(slug, number) {
   }
   const name = `${slug}${path.extname(match)}`
   fs.copyFileSync(path.join(dir, match), path.join(coversDir, name))
-  console.log(`Thumbnail set: public/os/covers/${name}`)
-  console.log(`In assets/osApps.js use: cover: '/os/covers/${name}'`)
+  console.log(`Thumbnail set: public/covers/${name}`)
+  console.log(`In assets/newCodeProjects.js use: cover: '/covers/${name}'`)
 }
 
 const [command, ...rest] = process.argv.slice(2)
@@ -163,4 +163,4 @@ const { positional, flags } = parseArgs(rest)
 
 if (command === 'generate') await generate(positional[0], positional[1], flags)
 else if (command === 'pick') pick(positional[0], positional[1])
-else fail('Usage:\n  node --env-file=.env scripts/os-cover.mjs generate <slug> "<what the project is>" [--per-style 1] [--styles a.jpg,b.jpg] [--aspect 4:3] [--model id] [--dry-run]\n  node scripts/os-cover.mjs pick <slug> <option number>')
+else fail('Usage:\n  node --env-file=.env scripts/cover.mjs generate <slug> "<what the project is>" [--per-style 1] [--styles a.jpg,b.jpg] [--aspect 4:3] [--model id] [--dry-run]\n  node scripts/cover.mjs pick <slug> <option number>')

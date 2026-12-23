@@ -3,12 +3,12 @@ import ProjectCard from "../../components/ProjectCard"
 import projectsData from "../../assets/IRLprojects.js"
 
 export const metadata = {
-  title: "Jeremy's builds",
+  title: "Jeremy's physical builds",
 }
 
 export default function Builds() {
   return (
-    <ProjectWrapper pageTitle="builds">
+    <ProjectWrapper pageTitle="physical builds">
       {projectsData.map((project) =>
         <ProjectCard
           type="IRL"

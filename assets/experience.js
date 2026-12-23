@@ -1,6 +1,6 @@
 const experienceData = [
   {
-    title: 'Director of Technology',
+    title: 'Senior Director of Technology',
     company: 'VoiceComm',
     date: 'Oct 2024 - Present',
     description: `Running the tech org - software, IT, security. Rebuilding internal tools, shipping integrations, and keeping the trains running.`

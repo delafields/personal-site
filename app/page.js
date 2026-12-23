@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import { BsGithub } from "react-icons/bs"
 import useSound from 'use-sound'
 
 export default function Home() {
@@ -16,49 +15,35 @@ export default function Home() {
       >
         <div className="flex flex-col items-center pt-12 sm:pt-4 sm:pl-6 sm:w-fit">
           <p className="text-4xl font-['Staatliches'] tracking-wide">JEREMY FIELDS</p>
-            <Link
-              href="/experience"
-              className="text-4xl text-myred hover:opacity-60 font-['Staatliches'] tracking-wide"
-            >
-              WORK
-            </Link>
-            <a
-              className="text-2xl text-myred hover:opacity-60"
-              href="https://github.com/delafields"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <BsGithub/>
-            </a>
         </div>
         <div></div>
         <div className="flex flex-col items-center sm:items-end sm:mr-12 sm:mb-16 gap-2">
           <Link
             href="/builds"
-            className="text-4xl text-myred hover:opacity-60 cursor-drill font-['Staatliches'] tracking-wide"
+            className="text-3xl text-myred hover:opacity-60 cursor-drill font-['Staatliches'] tracking-wide"
             onMouseEnter={playDrill}
           >
-            BUILDS
+            PHYSICAL BUILDS
           </Link>
           <Link
             href="/code"
-            className="text-4xl text-myred hover:opacity-60 cursor-imac font-['Staatliches'] tracking-wide"
+            className="text-3xl text-myred hover:opacity-60 cursor-imac font-['Staatliches'] tracking-wide"
             onMouseEnter={playKeyboard}
           >
-            CODE
+            CODE BUILDS
           </Link>
           <Link
             href="/tunes"
-            className="text-4xl text-myred hover:opacity-60 cursor-music font-['Staatliches'] tracking-wide"
+            className="text-3xl text-myred hover:opacity-60 cursor-music font-['Staatliches'] tracking-wide"
             onMouseEnter={playRecorder}
           >
             TUNES
           </Link>
           <Link
-            href="/os"
-            className="text-4xl text-myred hover:opacity-60 font-['Staatliches'] tracking-wide"
+            href="/experience"
+            className="text-3xl text-myred hover:opacity-60 font-['Staatliches'] tracking-wide"
           >
-            JEREMY OS
+            WORK
           </Link>
         </div>
       </main>

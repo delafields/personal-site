@@ -38,5 +38,5 @@ yarn-error.log*
 
 failed
 .claude
-# Jeremy OS generated cover options
-/jeremy-os/cover-options/
+# Generated cover options
+/scripts/cover-options/
