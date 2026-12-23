@@ -54,6 +54,12 @@ export default function Home() {
           >
             TUNES
           </Link>
+          <Link
+            href="/os"
+            className="text-4xl text-myred hover:opacity-60 font-['Staatliches'] tracking-wide"
+          >
+            JEREMY OS
+          </Link>
         </div>
       </main>
     </div>
