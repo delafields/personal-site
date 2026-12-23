@@ -11,9 +11,9 @@ export default function Resume() {
         <a
           href="/Jeremy_Fields_Resume.pdf"
           download
-          className="font-bold text-myred hover:opacity-60 uppercase"
+          className="font-bold text-racered hover:text-ink"
         >
-          ↓ download pdf
+          ↓ Download PDF
         </a>
         <object
           data="/Jeremy_Fields_Resume.pdf"

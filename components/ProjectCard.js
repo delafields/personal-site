@@ -1,55 +1,68 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import PosterStripes from './PosterStripes'
+import RaceNumber from './RaceNumber'
 import StripeButton from './StripeButton'
 
+// A project as a small racing poster: white frame, stripes, one subject on top.
+// The subject is the photo, or a race number roundel when there is no photo.
 export default function ProjectCard({
   title,
   description,
   imgSrc,
   date,
   links,
-  product
+  product,
+  variant = 0
 }) {
+  const year = date.match(/\d{4}/g)?.at(-1)
+
   return (
-    <div className="flex flex-col w-3/4 max-w-md rounded-lg shadow-md bg-noise sm:w-[45%]" style={{ padding: '24px' }}>
-      {imgSrc ? (
-        <div className="relative w-full aspect-square overflow-hidden rounded-md" style={{ marginBottom: '16px' }}>
-          <Image
-            fill
-            sizes="(max-width: 768px) 75vw, (max-width: 1200px) 50vw, 33vw"
-            style={{ objectFit: 'contain' }}
-            src={imgSrc}
-            alt={title}
-          />
+    <article className="flex flex-col h-full p-3 bg-white shadow-poster group">
+      <div className="relative flex flex-col overflow-hidden grow bg-poster isolate">
+        <PosterStripes variant={variant} />
+        <div className="absolute inset-0 opacity-60 mix-blend-multiply bg-noise" />
+
+        <div className="relative w-3/4 p-5 leading-tight min-h-32">
+          <h2 className="text-xl font-bold leading-none tracking-tight first-letter:uppercase">{title}</h2>
+          <p className="mt-2 text-sm">{description}</p>
         </div>
-      ) : null}
-      <div className="flex flex-col justify-around grow">
-        <div style={{ marginBottom: '12px' }}>
-          <h5 className="font-bold uppercase lg:text-2xl">
-            {title}
-          </h5>
-          <p className="text-slate-600 mt-3">{description}</p>
-        </div>
-        <div className="flex items-center justify-between pt-4 mt-3 border-t-2 border-slate-700">
-          <p className="text-sm text-slate-500">{date}</p>
-          {links && links.length > 0 && (
-            <div className="flex gap-2">
-              {links.map(({ linkName, linkUrl }) =>
-                <Link
-                  href={linkUrl}
-                  key={linkUrl}
-                  className="px-3 py-1 text-xs font-medium rounded-full bg-slate-800 text-white hover:bg-slate-700 transition-colors"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {linkName} ↗
-                </Link>
-              )}
+
+        {imgSrc ? (
+          <>
+            <div className="relative w-[78%] mx-auto mt-auto aspect-square shadow-subject transition-transform duration-300 group-hover:-translate-y-1.5">
+              <Image
+                fill
+                sizes="(max-width: 768px) 70vw, (max-width: 1024px) 40vw, 25vw"
+                style={{ objectFit: 'cover' }}
+                src={imgSrc}
+                alt={title}
+              />
             </div>
-          )}
-        </div>
-        {product ? <StripeButton product={product} /> : null}
+            <RaceNumber value={year} className="relative self-end h-9 md:h-12 m-5 mt-7 text-racered" />
+          </>
+        ) : (
+          <div className="relative flex items-center justify-center w-1/2 mx-auto mt-auto mb-8 bg-white rounded-full aspect-square shadow-subject transition-transform duration-300 group-hover:-translate-y-1.5">
+            <RaceNumber value={year.slice(-2)} className="h-1/2 text-ink" />
+          </div>
+        )}
       </div>
-    </div>
+
+      {/* The strip keeps its height without links, so all posters in a row align */}
+      <div className="flex items-center justify-end gap-3 pt-3 text-xs font-bold min-h-7">
+        {(links || []).map(({ linkName, linkUrl }) =>
+          <Link
+            href={linkUrl}
+            key={linkUrl}
+            className="hover:text-racered"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {linkName} ↗
+          </Link>
+        )}
+      </div>
+      {product ? <StripeButton product={product} /> : null}
+    </article>
   )
 }

@@ -3,13 +3,13 @@ const experienceData = [
     title: 'Senior Director of Technology',
     company: 'VoiceComm',
     date: 'Oct 2024 - Present',
-    description: `Running the tech org - software, IT, security. Rebuilding internal tools, shipping integrations, and keeping the trains running.`
+    description: `Running the tech org - software, IT, security. Moved us from legacy systems to a modern stack. Getting us AI-native. Bringing in robots.`
   },
   {
     title: 'Director of Data Insights',
     company: 'VoiceComm',
     date: 'Aug 2023 - Oct 2024',
-    description: `Stood up company-wide analytics from scratch, rebuilt the automated replenishment system, and led a marketplace integration end-to-end.`
+    description: `Stood up our data infrastructure, 0 to 1. Rebuilt the automated order replenishment system. Led a Fortune 500 partnership end-to-end.`
   },
   {
     title: 'Data Scientist',
@@ -21,19 +21,19 @@ const experienceData = [
     title: 'Data Analyst',
     company: 'Merkle Inc',
     date: 'Aug 2018 - Mar 2020',
-    description: `Statistical analysis of marketing A/B tests, dashboarding, & customer segmentation modeling`
+    description: `Ran A/B tests on million-person audiences. Helped drive $25M+ a year in campaign revenue. Built dashboards that turned days of digging into hours.`
   },
   {
     title: 'Freelance Frontend Dev',
     company: 'Independent',
     date: '2015 - 2017',
-    description: `Client sites in React, Vue, and WordPress - paying the bills while figuring out what I wanted to do.`
+    description: `Client sites in React, Vue, and WordPress. Paid the bills. Soldier of fortune.`
   },
   {
     title: 'College',
     company: 'University of Maryland, College Park',
     date: '- Aug 2018',
-    description: `Came to study architecture & left with a degree in Economics`
+    description: `Started in architecture. Left with a degree in economics.`
   }
 ]
 

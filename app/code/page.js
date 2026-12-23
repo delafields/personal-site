@@ -13,22 +13,25 @@ export default function Code() {
   return (
     <ProjectWrapper pageTitle="code builds">
       {newProjects.length > 0 && (
-        <div className="grid w-full max-w-5xl grid-cols-1 pl-20 pr-4 gap-x-8 gap-y-12 sm:px-24 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid w-full max-w-6xl grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {newProjects.map((project) => <CodeTile key={project.slug} project={project} />)}
         </div>
       )}
       <BreakSeparator>typer&apos;s block</BreakSeparator>
-      {projectsData.map((project) =>
-        <ProjectCard
-          type="code"
-          key={project.title}
-          title={project.title}
-          description={project.description}
-          imgSrc={project.imgSrc}
-          date={project.date}
-          links={project.links}
-        />
-      )}
+      <div className="grid w-full max-w-6xl grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {projectsData.map((project, index) =>
+          <ProjectCard
+            type="code"
+            key={project.title}
+            variant={index}
+            title={project.title}
+            description={project.description}
+            imgSrc={project.imgSrc}
+            date={project.date}
+            links={project.links}
+          />
+        )}
+      </div>
     </ProjectWrapper>
   )
 }

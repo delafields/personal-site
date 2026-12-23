@@ -1,11 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Lexend&family=Staatliches&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-serif: 'Lexend', ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-body: 'Helvetica Neue', Helvetica, Arimo, Arial, sans-serif;
 
   --color-myred: #ff0000;
   --color-mycream: #fef8ee;
+  --color-ink: #161616;
+  --color-racered: #d8322b;
+  --color-poster: #f8f6ee;
+
+  --shadow-poster: 0 1px 2px rgb(0 0 0 / 0.15), 0 10px 24px -8px rgb(0 0 0 / 0.3);
+  --shadow-subject: 10px 18px 26px -4px rgb(0 0 0 / 0.55);
 
   --breakpoint-xs: 475px;
 
@@ -37,8 +43,19 @@
   background-image: url(/bgImages/haikei-blob2.svg);
 }
 
-@utility bg-blob-png {
-  background-image: url(/bgImages/blob-png.png);
+/* Poster stripes that wipe in from the left. See components/PosterStripes.js. */
+@utility stripe-wipe {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  .group:hover &,
+  .group:focus-within & {
+    clip-path: inset(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 @utility cursor-drill {
@@ -51,6 +68,10 @@
 
 @utility cursor-music {
   cursor: url(/cursors/music.png) 16 16, pointer;
+}
+
+@utility cursor-thumbs-down {
+  cursor: url(/cursors/thumbs-down.svg) 16 16, pointer;
 }
 
 @utility border-20 {
