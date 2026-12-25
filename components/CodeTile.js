@@ -10,7 +10,7 @@ const kindLabels = {
 
 function getAction(project) {
   if (project.buyUrl) return { href: project.buyUrl, label: `Buy${project.price ? ` ${project.price}` : ''} ↗`, external: true }
-  if (project.href) return { href: project.href, label: 'Get it ↗', external: true }
+  if (project.href) return { href: project.href, label: project.kind === 'web' ? 'Open ↗' : 'Get it ↗', external: true }
   if (project.kind === 'web') return { href: `/code/${project.slug}`, label: 'Open →', external: false }
   return null
 }

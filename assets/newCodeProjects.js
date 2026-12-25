@@ -14,6 +14,15 @@
 //
 // Link priority: buyUrl, then href, then /code/<slug> for a web app.
 
-const newCodeProjects = []
+const newCodeProjects = [
+  {
+    slug: 'queueple',
+    title: 'Queueple',
+    description: 'For couples who can never decide. Make a list each, then take turns to pick dinner, a movie, or a date.',
+    cover: '/covers/queueple.png',
+    kind: 'web',
+    href: 'https://queueple.vercel.app',
+  },
+]
 
 export default newCodeProjects
