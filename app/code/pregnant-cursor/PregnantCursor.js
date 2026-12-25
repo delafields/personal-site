@@ -5,6 +5,8 @@ import { cursorMarkup } from './cursorArt'
 
 const SAMPLE = 'Copy this sentence and your cursor is expecting.'
 const CURSOR_SCALE = 0.125
+// The notarized zip from desktop/pregnant-cursor/build.sh.
+const DOWNLOAD = '/downloads/PregnantCursor.zip'
 
 // True when the page has something selected to copy.
 function hasSelection() {
@@ -141,6 +143,17 @@ export default function PregnantCursor() {
             {full ? 'Clipboard: full. Congratulations.' : 'Clipboard: empty.'}
           </p>
         </div>
+      </div>
+
+      <div className="flex flex-col items-start w-full max-w-6xl gap-4 pt-8 border-t-8 border-racered">
+        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Get it on your whole Mac</h2>
+        <p className="max-w-2xl">
+          This page only knows about copies you make here. The app works everywhere. It&apos;s free and needs macOS 13 or later.
+        </p>
+        <a href={DOWNLOAD} download className={`inline-flex items-center ${button}`}>Download for Mac</a>
+        <p className="max-w-2xl text-sm text-slate-600">
+          macOS will ask if the app can receive keystrokes. That&apos;s how it knows you pasted. It only looks for Command-V. It never reads what you copied, and it doesn&apos;t save or send anything.
+        </p>
       </div>
 
       <div ref={pointerRef} aria-hidden="true" className="fixed top-0 left-0 z-50 opacity-0 pointer-events-none">
