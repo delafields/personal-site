@@ -26,11 +26,32 @@ function MenuPicture() {
   )
 }
 
+const SOURCE = 'https://github.com/delafields/personal-site/tree/main/desktop/pregnant-cursor'
+
+function KeystrokeNote() {
+  return (
+    <div className="w-full max-w-3xl p-5 space-y-3 bg-white border-l-8 shadow-poster border-racered">
+      <h3 className="text-xl font-bold tracking-tight">Your Mac will ask about keystrokes. Here&apos;s why.</h3>
+      <p>
+        The first time you open the app, macOS says Pregnant Cursor &quot;would like to receive keystrokes from any application.&quot; I know how that sounds. I&apos;m not tracking your keystrokes.
+      </p>
+      <p>
+        The app needs to know when you paste, so it can put your cursor back to normal. It looks for Command-V and ignores every other key. It never reads what you copied, and it doesn&apos;t save or send anything. <a href={SOURCE} target="_blank" rel="noreferrer" className="font-bold underline hover:text-racered">The code is public</a> if you want to check.
+      </p>
+      <p>
+        If you want to use it, turn it on. If you don&apos;t, your cursor stays pregnant after you paste. You can turn it off any time in System Settings, under Privacy &amp; Security, then Input Monitoring.
+      </p>
+    </div>
+  )
+}
+
 export default function Directions() {
   const heading = 'text-xl font-bold tracking-tight'
   const list = 'mt-3 space-y-2 list-decimal pl-5'
 
   return (
+    <>
+    <KeystrokeNote />
     <div className="grid w-full gap-10 pt-6 md:grid-cols-2">
       <div>
         <h3 className={heading}>How to open it</h3>
@@ -39,12 +60,9 @@ export default function Directions() {
           <li>Open your Downloads folder and double-click <b>PregnantCursor.zip</b>.</li>
           <li>Drag <b>Pregnant Cursor</b> into your Applications folder and double-click it.</li>
           <li>If macOS asks whether you&apos;re sure, click <b>Open</b>.</li>
-          <li>macOS will ask to let the app receive keystrokes. Click <b>Open System Settings</b> and turn on Pregnant Cursor.</li>
+          <li>macOS will ask to let the app receive keystrokes. That&apos;s the thing explained above. Click <b>Open System Settings</b> and turn on Pregnant Cursor.</li>
           <li>If macOS says to quit and reopen the app, do that. Then copy something.</li>
         </ol>
-        <p className="mt-4 text-sm text-slate-600">
-          Why keystrokes? That&apos;s how it knows you pasted. It only looks for Command-V. It never reads what you copied, and it doesn&apos;t save or send anything.
-        </p>
       </div>
       <div>
         <h3 className={heading}>How to close it</h3>
@@ -58,5 +76,6 @@ export default function Directions() {
         </p>
       </div>
     </div>
+    </>
   )
 }
