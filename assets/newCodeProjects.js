@@ -9,11 +9,20 @@
 //   kind: 'web',                           // 'web' | 'desktop' | 'extension' | 'mobile'
 //   buyUrl: 'https://buy.stripe.com/...',  // optional: paid app, Stripe Payment Link
 //   price: '$3',                           // optional: shown next to "Buy"
-//   href: 'https://...',                   // optional: any other link (App Store and so on)
+//   href: 'https://...',                   // optional: any other link (App Store, or a page on this site)
 // }
 //
 // Link priority: buyUrl, then href, then /code/<slug> for a web app.
 
-const newCodeProjects = []
+const newCodeProjects = [
+  {
+    slug: 'pregnant-cursor',
+    title: 'Pregnant Cursor',
+    description: 'Copy something and your cursor gets pregnant. Paste it and everything goes back to normal.',
+    cover: '/covers/pregnant-cursor.png',
+    kind: 'desktop',
+    href: '/code/pregnant-cursor',
+  },
+]
 
 export default newCodeProjects
