@@ -9,6 +9,7 @@
 //
 // Needs Node 20+ and OPENROUTER_API_KEY in the environment. No dependencies.
 
+import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -137,7 +138,10 @@ async function generate(slug, description, flags) {
   }
 
   if (flags.dryRun) console.log(`prompt: ${prompt}`)
-  else console.log(`\nSelect one: node scripts/cover.mjs pick ${slug} <option number>`)
+  else {
+    console.log(`\nSelect one: node scripts/cover.mjs pick ${slug} <option number>`)
+    if (process.platform === 'darwin') spawnSync('open', [outDir])
+  }
 }
 
 function pick(slug, number) {
@@ -153,9 +157,16 @@ function pick(slug, number) {
     if (path.parse(old).name === slug) fs.unlinkSync(path.join(coversDir, old))
   }
   const name = `${slug}${path.extname(match)}`
-  fs.copyFileSync(path.join(dir, match), path.join(coversDir, name))
+  const source = path.join(dir, match)
+  const cover = path.join(coversDir, name)
+  fs.copyFileSync(source, cover)
+  if (!fs.readFileSync(source).equals(fs.readFileSync(cover))) fail(`The copy to public/covers/${name} failed. The options are still in ${path.relative(root, dir)}`)
   console.log(`Thumbnail set: public/covers/${name}`)
   console.log(`In assets/newCodeProjects.js use: cover: '/covers/${name}'`)
+
+  // The copy is good, so delete the options for this build only.
+  fs.rmSync(dir, { recursive: true })
+  console.log(`Deleted ${path.relative(root, dir)}`)
 }
 
 const [command, ...rest] = process.argv.slice(2)

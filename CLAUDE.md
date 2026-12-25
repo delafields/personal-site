@@ -32,13 +32,17 @@ The page shows new builds first, then a separator, then the older projects.
    Options: `--per-style 2` (more options for each style),
    `--styles file1.jpg,file2.jpg` (only these styles), `--aspect 4:3`,
    `--model <openrouter model id>`, `--dry-run`.
+
+   On a Mac, the script then opens `scripts/cover-options/<slug>/` in Finder.
 2. Look at the options in `scripts/cover-options/<slug>/` and select one.
 
    ```
    node scripts/cover.mjs pick <slug> <option number>
    ```
 
-   This copies the option to `public/covers/` and prints the `cover` path.
+   This copies the option to `public/covers/` and prints the `cover` path. After
+   a good copy, it deletes `scripts/cover-options/<slug>/`. The options for other
+   builds stay.
 3. Add an entry to `assets/newCodeProjects.js` with that `cover` path.
 4. A web app goes in `app/code/<slug>/page.js`. Other builds get a `buyUrl`
    (Stripe Payment Link) or an `href`.
