@@ -12,6 +12,7 @@
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
+import { createInterface } from 'node:readline/promises'
 import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -141,6 +142,14 @@ async function generate(slug, description, flags) {
   else {
     console.log(`\nSelect one: node scripts/cover.mjs pick ${slug} <option number>`)
     if (process.platform === 'darwin') spawnSync('open', [outDir])
+
+    // Ask only in a real Terminal, so that the script does not wait when a tool runs it.
+    if (process.stdin.isTTY) {
+      const terminal = createInterface({ input: process.stdin, output: process.stdout })
+      const answer = (await terminal.question('\nWhich one? (number, or Return to keep all) ')).trim()
+      terminal.close()
+      if (answer) pick(slug, answer)
+    }
   }
 }
 

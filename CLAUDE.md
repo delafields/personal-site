@@ -34,7 +34,10 @@ The page shows new builds first, then a separator, then the older projects.
    `--model <openrouter model id>`, `--dry-run`.
 
    On a Mac, the script then opens `scripts/cover-options/<slug>/` in Finder.
-2. Look at the options in `scripts/cover-options/<slug>/` and select one.
+   In a Terminal, it then asks "Which one?". Type a number to do step 2
+   immediately. Press Return to keep all the options and exit.
+2. If you did not select an option in step 1, look at the options in
+   `scripts/cover-options/<slug>/` and select one.
 
    ```
    node scripts/cover.mjs pick <slug> <option number>
