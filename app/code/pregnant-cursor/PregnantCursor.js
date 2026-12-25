@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { cursorMarkup } from './cursorArt'
+import Directions from './Directions'
 
 const SAMPLE = 'Copy this sentence and your cursor is expecting.'
 const CURSOR_SCALE = 0.125
@@ -151,9 +152,7 @@ export default function PregnantCursor() {
           This page only knows about copies you make here. The app works everywhere. It&apos;s free and needs macOS 13 or later.
         </p>
         <a href={DOWNLOAD} download className={`inline-flex items-center ${button}`}>Download for Mac</a>
-        <p className="max-w-2xl text-sm text-slate-600">
-          macOS will ask if the app can receive keystrokes. That&apos;s how it knows you pasted. It only looks for Command-V. It never reads what you copied, and it doesn&apos;t save or send anything.
-        </p>
+        <Directions />
       </div>
 
       <div ref={pointerRef} aria-hidden="true" className="fixed top-0 left-0 z-50 opacity-0 pointer-events-none">
