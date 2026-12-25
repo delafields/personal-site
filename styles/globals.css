@@ -120,3 +120,9 @@ body::-webkit-scrollbar,
 *::-webkit-scrollbar {
   display: none; /* Chrome, Safari, Edge */
 }
+
+/* The pregnant cursor page draws its own cursor. See app/code/pregnant-cursor. */
+.hide-real-cursor,
+.hide-real-cursor * {
+  cursor: none !important;
+}
