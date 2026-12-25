@@ -40,3 +40,6 @@ failed
 .claude
 # Generated cover options
 /scripts/cover-options/
+
+# Mac app builds
+/desktop/*/build/

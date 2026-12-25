@@ -22,7 +22,7 @@ export function cursorMarkup(t, id) {
   let q=`<path d="${top}L70 0L-10 0Z" fill="#111"/><path d="${sh}" fill="${SHIRT}" stroke="#fff" stroke-width="5"/>`;
   if(s>.8)q+=`<path d="M-10 96Q52 104 ${mix(110,88,kc)} ${mix(80,30,kc)}" fill="none" stroke="#fff" stroke-width="5"/>`;
   o+=`<clipPath id="${id}a">${A}</clipPath><clipPath id="${id}b">${B}</clipPath><g clip-path="url(#${id}a)">${q}</g>`+(k>0?`<g clip-path="url(#${id}b)">${q}</g>`:'')}
-  if(k>.6)o+=`<path d="M112 92q8 5 2 12" fill="none" stroke="${NAVEL}" stroke-width="5" stroke-linecap="round" opacity="${mix(0,1,clamp((k-.6)/.3))}"/>`;
+  if(k>.6)o+=`<path d="M112 92q8 5 2 12" fill="none" stroke="${NAVEL}" stroke-width="5" stroke-linecap="round" transform="translate(${mix(48,130,k)-130} 0)" opacity="${mix(0,1,clamp((k-.6)/.3))}"/>`;
   if(a>0){const hx=mix(26,88,a),hy=mix(80,124,a),d=`M24 76Q${mix(24,18,a)} ${mix(80,128,a)} ${hx} ${hy}`;
   o+=`<path d="${d}" fill="none" stroke="#fff" stroke-width="25" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="${mix(10,16,a)}" fill="#fff"/><path d="${d}" fill="none" stroke="${SKIN}" stroke-width="14" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="${mix(6,11,a)}" fill="${SKIN}"/><path d="M24 76L${mix(24,21.5,a)} ${mix(77,94,a)}" stroke="${SHIRT}" stroke-width="16" stroke-linecap="round"/>`}
   return o
