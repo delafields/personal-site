@@ -50,6 +50,10 @@ The page shows new builds first, then a separator, then the older projects.
 4. A web app goes in `app/code/<slug>/page.js`. Other builds get a `buyUrl`
    (Stripe Payment Link) or an `href`.
 
+Chrome extensions live in `extensions/<slug>/`. `extensions/scroll-speedometer/hud.js`
+is also used by its page. After a change to that folder, run its `build.sh`, which
+makes the zip in `public/downloads/`.
+
 Do not add a build to `assets/newCodeProjects.js` before it is ready. The page
 has no "coming soon" cards.
 
