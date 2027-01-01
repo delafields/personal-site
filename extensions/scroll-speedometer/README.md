@@ -13,6 +13,10 @@ Chrome extension both use it.
 - The limit is 55 mph. After 2.5 seconds above it, the police lights come on.
   The ticket prints when you stop.
 - Five minutes of scrolling, with no break of 30 seconds, gives a doomscrolling ticket.
+- The meter on the dial shows the miles for today, from all tabs. It starts again
+  at midnight.
+- The engine sound is made with Web Audio. It is off until you turn it on. A new
+  tab needs one click or key press before Chrome plays it.
 - After a ticket closes, there is no new ticket for 60 seconds.
 
 ## Test in Chrome

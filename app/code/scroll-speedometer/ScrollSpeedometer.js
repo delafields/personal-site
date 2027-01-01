@@ -84,6 +84,7 @@ export default function ScrollSpeedometer() {
       hud = globalThis.ScrollSpeedometer.create({
         saved: read(),
         save: write,
+        addToday: (add) => write({ today: globalThis.ScrollSpeedometer.addToDay(read().today, add) }),
         onFrame: (mph) => { top = Math.max(top, mph); drive.current.mph = mph },
         onJump: () => { clean = false },
       })
@@ -106,7 +107,7 @@ export default function ScrollSpeedometer() {
           See how fast you scroll. Go over 55 for too long and you get a speeding ticket when you stop.
         </p>
         <p className="max-w-2xl mt-4">
-          Your screen is a 1:18 road, the same scale as a die-cast car. The road below is a quarter mile. Scroll it as fast as you can.
+          Your screen is a 1:18 road, the same scale as a die-cast car. The road below is a quarter mile. Scroll it as fast as you can. Turn the sound on first.
         </p>
         <div className="flex flex-wrap gap-3 mt-6">
           <a href={DOWNLOAD} download className={`${button} bg-racered text-white hover:bg-ink`}>Download for Chrome</a>
@@ -162,7 +163,7 @@ export default function ScrollSpeedometer() {
         </div>
       </div>
 
-      <CarCursor drive={drive} />
+      <CarCursor drive={drive} roadRef={roadRef} />
 
       <div id="install" className="flex flex-col items-start w-full max-w-6xl gap-4 pt-8 pb-60 border-t-8 border-racered scroll-mt-6">
         <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Get it on every website</h2>

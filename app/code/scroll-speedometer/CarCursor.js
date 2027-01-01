@@ -4,10 +4,12 @@ import { useEffect, useRef } from 'react'
 
 const REST = -35 // degrees, the same lean as a normal arrow cursor
 const LIMIT = 55
+const MAX_MARKS = 40
 
 // A race car in place of the cursor. The nose is the point that clicks.
 // drive.current is { mph, direction }: direction is 1 down the page and -1 up the page.
-export default function CarCursor({ drive }) {
+// A quick stop on the road leaves tire marks.
+export default function CarCursor({ drive, roadRef }) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -24,6 +26,24 @@ export default function CarCursor({ drive }) {
     let lastX = null
     let lastMph = 0
     let frame
+    let point = null
+    let fastAt = -1e9
+    let fastest = 0
+    const marks = []
+
+    const skid = (direction) => {
+      const road = roadRef.current.getBoundingClientRect()
+      const length = Math.min(700, fastest * 6)
+      // The marks end at the back wheels, which are behind the nose.
+      const end = point.y - road.top - direction * 40
+      const x = point.x - road.left
+      if (x < 20 || x > road.width - 20 || end < 0 || end > road.height) return
+      const mark = document.createElement('div')
+      mark.style.cssText = `position:absolute;width:28px;left:${x - 14}px;top:${direction > 0 ? end - length : end}px;height:${length}px;border:solid #0b0b0b;border-width:0 7px;opacity:.8;-webkit-mask:linear-gradient(${direction > 0 ? 'to bottom' : 'to top'},transparent,#000 45%);mask:linear-gradient(${direction > 0 ? 'to bottom' : 'to top'},transparent,#000 45%)`
+      roadRef.current.append(mark)
+      marks.push(mark)
+      if (marks.length > MAX_MARKS) marks.shift().remove()
+    }
     let last = performance.now()
 
     const tick = (now) => {
@@ -43,6 +63,12 @@ export default function CarCursor({ drive }) {
       const flicker = calm.matches ? 1 : 0.85 + Math.random() * 0.3
       flame.setAttribute('transform', `translate(0 49) scale(${heat ? 1 : 0} ${(heat * flicker).toFixed(2)})`)
       brakes.style.opacity = mph > 1 && mph < lastMph - 0.15 ? 1 : 0
+      if (mph > 35) { fastAt = now; fastest = Math.max(fastest, mph) }
+      if (mph < 5 && fastest) {
+        // From 35 mph to a stop in less than one second is a quick stop.
+        if (now - fastAt < 1000 && point) skid(direction)
+        fastest = 0
+      }
       lastMph = mph
       frame = requestAnimationFrame(tick)
     }
@@ -54,11 +80,12 @@ export default function CarCursor({ drive }) {
       root.classList.toggle('hide-real-cursor', !onHud)
       el.style.opacity = onHud ? 0 : 1
       el.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`
+      point = onHud ? null : { x: e.clientX, y: e.clientY }
       if (lastX !== null) steer = Math.max(-35, Math.min(35, steer + (e.clientX - lastX) * 0.8))
       lastX = e.clientX
       lights.style.opacity = e.target.closest?.('a, button') ? 1 : 0
     }
-    const leave = () => { el.style.opacity = 0 }
+    const leave = () => { el.style.opacity = 0; point = null }
 
     window.addEventListener('pointermove', move)
     root.addEventListener('pointerleave', leave)
@@ -67,9 +94,10 @@ export default function CarCursor({ drive }) {
       window.removeEventListener('pointermove', move)
       root.removeEventListener('pointerleave', leave)
       root.classList.remove('hide-real-cursor')
+      marks.forEach((mark) => mark.remove())
       cancelAnimationFrame(frame)
     }
-  }, [drive])
+  }, [drive, roadRef])
 
   return (
     <div ref={ref} aria-hidden="true" className="fixed top-0 left-0 z-50 opacity-0 pointer-events-none">

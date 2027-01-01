@@ -27,6 +27,8 @@ export default function Directions() {
         <div>
           <h3 className={heading}>How to use it</h3>
           <ul className="pl-5 mt-3 space-y-2 list-disc">
+            <li>Click the dial to see how far you scrolled today.</li>
+            <li>Click <b>Sound off</b> to hear the engine. Chrome plays it after your first click in a tab.</li>
             <li>Drag the speedometer to any corner.</li>
             <li>Click its icon in the Chrome toolbar to turn it off or on.</li>
             <li>Scroll for five minutes without a break and you get a doomscrolling ticket, even if you go slow.</li>
