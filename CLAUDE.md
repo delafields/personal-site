@@ -19,11 +19,15 @@ The page shows new builds first, then a separator, then the older projects.
 
 ## How to add a new code build
 
-1. Agree on the cover idea before you make images. Show Jeremy two or three
+1. Build the app first. Give Jeremy a test link, then stop and wait. Jeremy plays
+   with the app and gives feedback, and this is the most important step. Change
+   the app until Jeremy says that it is good. Before that, do not start the cover
+   and do not ask to publish.
+2. Agree on the cover idea before you make images. Show Jeremy two or three
    ideas, each with the exact description that you will send. Each idea is one
    scene that makes sense without an explanation. Ask for feedback or for a
    different idea. Do not run `generate` before Jeremy approves an idea.
-2. Make cover options. The script makes one option for each image in
+3. Make cover options. The script makes one option for each image in
    `scripts/cover-styles/`. It sends the description and that one style image
    to Nano Banana through OpenRouter. It does not mix styles. The style can be
    different for each build.
@@ -38,9 +42,9 @@ The page shows new builds first, then a separator, then the older projects.
    `--model <openrouter model id>`, `--dry-run`.
 
    On a Mac, the script then opens `scripts/cover-options/<slug>/` in Finder.
-   In a Terminal, it then asks "Which one?". Type a number to do step 3
+   In a Terminal, it then asks "Which one?". Type a number to do step 4
    immediately. Press Return to keep all the options and exit.
-3. If you did not select an option in step 2, look at the options in
+4. If you did not select an option in step 3, look at the options in
    `scripts/cover-options/<slug>/`. Show all the images to Jeremy in the chat, and
    Jeremy selects one.
 
@@ -51,8 +55,8 @@ The page shows new builds first, then a separator, then the older projects.
    This copies the option to `public/covers/` and prints the `cover` path. After
    a good copy, it deletes `scripts/cover-options/<slug>/`. The options for other
    builds stay.
-4. Add an entry to `assets/newCodeProjects.js` with that `cover` path.
-5. A web app goes in `app/code/<slug>/page.js`. Other builds get a `buyUrl`
+5. Add an entry to `assets/newCodeProjects.js` with that `cover` path.
+6. A web app goes in `app/code/<slug>/page.js`. Other builds get a `buyUrl`
    (Stripe Payment Link) or an `href`.
 
 Chrome extensions live in `extensions/<slug>/`. `extensions/scroll-speedometer/hud.js`
