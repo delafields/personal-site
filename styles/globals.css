@@ -121,7 +121,7 @@ body::-webkit-scrollbar,
   display: none; /* Chrome, Safari, Edge */
 }
 
-/* The pregnant cursor page draws its own cursor. See app/code/pregnant-cursor. */
+/* The pregnant cursor and scroll speedometer pages draw their own cursors. */
 .hide-real-cursor,
 .hide-real-cursor * {
   cursor: none !important;

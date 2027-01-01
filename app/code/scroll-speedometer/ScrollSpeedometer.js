@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import RaceNumber from '../../../components/RaceNumber'
+import CarCursor from './CarCursor'
 import Directions from './Directions'
 
 const DOWNLOAD = '/downloads/ScrollSpeedometer.zip'
@@ -44,6 +45,7 @@ function Checkers({ className = '' }) {
 
 export default function ScrollSpeedometer() {
   const roadRef = useRef(null)
+  const drive = useRef({ mph: 0, direction: 1 })
   const [slip, setSlip] = useState(null)
 
   useEffect(() => {
@@ -53,9 +55,12 @@ export default function ScrollSpeedometer() {
     let started = null
     let clean = true
     let top = 0
+    let roadAt = null
 
     const check = () => {
       const box = roadRef.current.getBoundingClientRect()
+      if (roadAt !== null && box.top !== roadAt) drive.current.direction = box.top < roadAt ? 1 : -1
+      roadAt = box.top
       const line = window.innerHeight / 2
       if (box.top > line) { started = null; return }
       if (box.bottom > line) {
@@ -79,7 +84,7 @@ export default function ScrollSpeedometer() {
       hud = globalThis.ScrollSpeedometer.create({
         saved: read(),
         save: write,
-        onFrame: (mph) => { top = Math.max(top, mph) },
+        onFrame: (mph) => { top = Math.max(top, mph); drive.current.mph = mph },
         onJump: () => { clean = false },
       })
       // After the speedometer, so that it reports a jump before the finish line check.
@@ -156,6 +161,8 @@ export default function ScrollSpeedometer() {
           )}
         </div>
       </div>
+
+      <CarCursor drive={drive} />
 
       <div id="install" className="flex flex-col items-start w-full max-w-6xl gap-4 pt-8 pb-60 border-t-8 border-racered scroll-mt-6">
         <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Get it on every website</h2>
