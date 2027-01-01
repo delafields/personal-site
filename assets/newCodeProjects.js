@@ -16,6 +16,13 @@
 
 const newCodeProjects = [
   {
+    slug: 'scroll-speedometer',
+    title: 'Scroll Speedometer',
+    description: 'See how fast you scroll. Go too fast and you get a speeding ticket.',
+    cover: '/covers/scroll-speedometer.png',
+    kind: 'web',
+  },
+  {
     slug: 'pregnant-cursor',
     title: 'Pregnant Cursor',
     description: 'Copy something and your cursor gets pregnant. Paste it and everything goes back to normal.',
